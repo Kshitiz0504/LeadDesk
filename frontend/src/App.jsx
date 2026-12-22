@@ -5,32 +5,18 @@ import {
     Link,
 } from "react-router-dom";
 
+import AuthProvider from "./context/AuthProvider.jsx";
+
+import ProtectedRoute from "./components/admin/ProtectedRoute.jsx";
+
 import EnquiryPage from "./pages/EnquiryPage.jsx";
-
-function AdminPlaceholder() {
-    return (
-        <div className="flex min-h-screen flex-col items-center justify-center gap-4">
-            <h1 className="text-3xl font-bold">
-                Admin Portal
-            </h1>
-
-            <p className="text-slate-500">
-                Admin interface coming soon.
-            </p>
-
-            <Link
-                to="/"
-                className="text-blue-600 hover:underline"
-            >
-                Back to enquiry page
-            </Link>
-        </div>
-    );
-}
+import AdminLogin from "./pages/AdminLogin.jsx";
+import AdminDashboard from "./pages/AdminDashboard.jsx";
 
 function NotFound() {
     return (
         <div className="flex min-h-screen flex-col items-center justify-center gap-4">
+
             <h1 className="text-6xl font-bold text-blue-600">
                 404
             </h1>
@@ -45,6 +31,7 @@ function NotFound() {
             >
                 Return home
             </Link>
+
         </div>
     );
 }
@@ -52,22 +39,35 @@ function NotFound() {
 export default function App() {
     return (
         <BrowserRouter>
-            <Routes>
-                <Route
-                    path="/"
-                    element={<EnquiryPage />}
-                />
+            <AuthProvider>
+                <Routes>
 
-                <Route
-                    path="/admin/login"
-                    element={<AdminPlaceholder />}
-                />
+                    <Route
+                        path="/"
+                        element={<EnquiryPage />}
+                    />
 
-                <Route
-                    path="*"
-                    element={<NotFound />}
-                />
-            </Routes>
+                    <Route
+                        path="/admin/login"
+                        element={<AdminLogin />}
+                    />
+
+                    <Route
+                        path="/admin/dashboard"
+                        element={
+                            <ProtectedRoute>
+                                <AdminDashboard />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="*"
+                        element={<NotFound />}
+                    />
+
+                </Routes>
+            </AuthProvider>
         </BrowserRouter>
     );
 }

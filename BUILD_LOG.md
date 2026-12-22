@@ -50,6 +50,20 @@ Implement the core backend functionality, secure admin authentication, lead mana
 - Established and verified a successful connection to the LeadDesk database.
 - Configured backend environment variables.
 - Implemented the Express application, server entry point and health check endpoint.
+- Implemented the admin login interface and authentication context.
+- Configured protected routes and persistent admin session verification.
+- Developed a responsive admin dashboard with dynamic lead statistics.
+- Integrated lead retrieval with the backend API.
+- Implemented debounced search, budget filtering and status filtering.
+- Added server-side pagination and filter reset functionality.
+- Developed a lead details modal displaying customer information,
+  project requirements and status history.
+- Implemented lead status modification with automatic dashboard refresh.
+- Integrated filtered CSV export functionality.
+- Implemented loading, empty, error and success states.
+- Added session expiry handling and secure logout functionality.
+- Performed manual end-to-end testing of the admin dashboard.
+- Verified frontend linting and production build.
 
 #### Public Enquiry Backend
 - Created the Lead model using Mongoose.
@@ -108,6 +122,13 @@ Implement the core backend functionality, secure admin authentication, lead mana
 - Separated frontend API services from UI components to improve maintainability.
 - Selected a consistent blue, navy and white colour palette for a professional SaaS-style interface.
 - Implemented validation on both the frontend and backend to improve data integrity and user experience.
+- Used React Context API for centralized authentication management.
+- Implemented reusable dashboard components for maintainability.
+- Used debounced search to reduce unnecessary API requests.
+- Implemented server-side filtering and pagination for scalability.
+- Used existing backend pagination metadata to calculate global
+  lead statistics without introducing an additional endpoint.
+- Used the native HTML dialog element for lead details.
 
 ### Challenges and Resolutions
 - Identified frontend dependencies incorrectly installed in the project root and reorganized them into the frontend directory.
@@ -129,18 +150,14 @@ Implement the core backend functionality, secure admin authentication, lead mana
 - Frontend rendering and successful enquiry submission.
 
 ### Pending Tasks
-- Complete final public enquiry frontend verification and production build.
-- Implement the admin login interface.
-- Implement protected frontend routes and session management.
-- Develop the admin lead management dashboard.
-- Integrate search, filtering, pagination and status updates into the dashboard.
-- Implement frontend CSV download functionality.
-- Implement webhook and automation requirements.
-- Strengthen concurrent duplicate enquiry protection.
-- Develop and execute automated unit and integration tests.
-- Complete security review and credential rotation.
-- Finalize project documentation.
-- Deploy the application and prepare assessment submission.
+- Implement qualified-lead webhook integration.
+- Implement webhook failure handling and delivery tracking.
+- Improve concurrent duplicate submission protection.
+- Develop automated backend integration tests.
+- Perform security and reliability review.
+- Complete final project documentation.
+- Deploy frontend and backend.
+- Prepare final assessment submission.
 
 ### AI Assistance
 Used ChatGPT for backend architecture guidance, MongoDB configuration, authentication implementation, debugging, API development, frontend component generation, UI design and testing guidance. Generated implementations were integrated into the project and manually tested during development.
