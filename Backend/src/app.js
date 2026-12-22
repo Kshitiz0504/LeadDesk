@@ -4,6 +4,7 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import leadRoutes from "./routes/lead.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
+import cronRoutes from "./routes/cron.routes.js";
 
 const app = express();
 
@@ -45,6 +46,8 @@ app.get("/api/health", (req, res) => {
 app.use("/api/leads", leadRoutes);
 
 app.use("/api/admin", adminRoutes);
+
+app.use("/api/cron", cronRoutes);
 
 // 404 handler
 app.use((req, res) => {

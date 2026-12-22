@@ -12,6 +12,10 @@ import {
 } from "../utils/leadFilters.js";
 
 import {
+    sendQualifiedLeadWebhook,
+} from "../services/webhook.service.js";
+
+import {
     generateLeadsCSV,
 } from "../utils/csv.js";
 
@@ -65,6 +69,7 @@ export const getLeads = async (req, res, next) => {
     }
 };
 
+// Update lead status
 // Update lead status
 export const updateLeadStatus = async (
     req,
@@ -129,6 +134,17 @@ export const updateLeadStatus = async (
                 message: "Lead already has this status",
                 lead: existingLead,
             });
+        }
+
+        // Trigger webhook only on successful qualification
+        if (status === "qualified") {
+            void sendQualifiedLeadWebhook(updatedLead)
+                .catch((error) => {
+                    console.error(
+                        "[Webhook] Unexpected delivery error:",
+                        error.code || "Unknown error"
+                    );
+                });
         }
 
         return res.status(200).json({
