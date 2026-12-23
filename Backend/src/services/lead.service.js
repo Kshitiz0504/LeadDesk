@@ -37,7 +37,7 @@ export const createOrUpdateLead = async (data) => {
             },
         },
         {
-            new: true,
+            returnDocument: "after",
             runValidators: true,
             sort: {
                 lastSubmittedAt: -1,
