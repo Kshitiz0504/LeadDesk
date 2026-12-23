@@ -187,3 +187,39 @@ Used ChatGPT for backend architecture guidance, MongoDB configuration, authentic
 
 ### Remarks
 Significant progress was achieved today despite ongoing semester examinations. The core backend functionality is operational, and the public enquiry frontend has been successfully integrated with the backend. The remaining development will primarily focus on the admin dashboard, automation requirements, automated testing and deployment.
+
+
+## Day 3 — December 23, 2026
+
+### Completed
+
+- Implemented qualified lead webhook notifications.
+- Added configurable webhook retries with exponential backoff.
+- Implemented secret-protected daily summary endpoint.
+- Added 10 automated backend tests.
+- Successfully passed all 10 automated tests.
+- Completed security bug hunt and corrected login example.
+- Completed scalability and system design analysis.
+- Prepared SOP-07 and automation workflow documentation.
+- Created non-technical operations documentation.
+- Finalized README and environment configuration.
+- Deployed Express backend on Render.
+- Resolved MongoDB Atlas network access restrictions.
+- Configured Vercel reverse proxy for same-origin API access.
+- Deployed React frontend on Vercel.
+
+### Challenges Faced
+
+- MongoDB Atlas initially rejected connections from Render.
+- Production authentication required careful cookie and
+  reverse proxy configuration.
+- Development was completed alongside university
+  end-semester examinations.
+
+### Future Improvements
+
+- Persistent webhook job queue.
+- Distributed rate limiting.
+- Concurrency-safe duplicate detection.
+- Individual administrator accounts.
+- Expanded automated test coverage.

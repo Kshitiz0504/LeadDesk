@@ -9,9 +9,23 @@ spam protection, automated notifications and daily reporting.
 
 ## Live Deployment
 
-- Frontend: To be updated after deployment
-- Backend: To be updated after deployment
+## Live Deployment
 
+- **Live Application:** [LeadDesk](https://leaddesk-one-tau.vercel.app/)
+- **Backend API:** [Render API](https://leaddesk-backend-8ifg.onrender.com)
+- **API Health Check:** [Health Status](https://leaddesk-backend-8ifg.onrender.com/api/health)
+- **GitHub Repository:** [Source Code](https://github.com/Kshitiz0504/LeadDesk)
+
+### Administrator Access
+
+The administrator password is shared separately with
+the assessment reviewer for security purposes.
+
+### Hosting Note
+
+The backend is hosted on Render's free instance.
+The first request after inactivity may take longer
+due to server cold starts.
 ## Features
 
 ### Public Enquiry System

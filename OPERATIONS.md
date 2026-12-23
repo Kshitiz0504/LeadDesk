@@ -59,3 +59,34 @@ status merely to retry a failed notification.
 - An external scheduler must be configured for automatic
   daily report delivery.
 - The application currently uses a shared admin account.
+
+## Production Deployment
+
+- Frontend: YOUR_VERCEL_URL
+- Backend: YOUR_RENDER_URL
+- Database: MongoDB Atlas
+
+## Checking Application Availability
+
+Open the live application URL to access LeadDesk.
+
+If the application is temporarily slow, wait for the
+backend service to start and retry.
+
+The backend health endpoint is available at:
+
+YOUR_RENDER_URL/api/health
+
+## Administrator Access
+
+The administrator password is provided separately.
+Credentials must not be stored in public documentation.
+
+## Hosting Limitations
+
+The backend uses a free hosting instance that may
+become inactive when unused.
+
+Webhook retries run within the backend process.
+Automatic daily report delivery requires an external
+scheduler to call the protected daily summary endpoint.

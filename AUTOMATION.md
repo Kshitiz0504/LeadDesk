@@ -73,3 +73,5 @@ Send Report to Team
        |
        v
 Record Execution Status
+
+Done: Completed automation features, automated tests and documentation, deployed application | Blocked: none | Next: Monitor deployment and address reviewer feedback | Hours: X
